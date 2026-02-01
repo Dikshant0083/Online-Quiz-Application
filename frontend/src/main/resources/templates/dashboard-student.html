@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Quiz Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/js/app.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #ffffff;
+            --foreground: #1f2937;
+            --card: #f8fafc;
+            --card-foreground: #374151;
+            --primary: #374151;
+            --primary-foreground: #ffffff;
+            --secondary: #6366f1;
+            --secondary-foreground: #ffffff;
+            --accent: #6366f1;
+            --accent-foreground: #ffffff;
+            --border: #e5e7eb;
+            --radius: 0.75rem;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .quiz-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quiz-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), #8b5cf6);
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--accent);
+        }
+
+        .attempt-btn {
+            background: var(--secondary);
+            color: var(--secondary-foreground);
+            border-radius: calc(var(--radius) - 0.25rem);
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .attempt-btn:hover {
+            background: #5856eb;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+        }
+
+        .attempt-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .attempt-btn:hover::before {
+            left: 100%;
+        }
+
+        .stats-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        .loading-skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+            color: var(--primary-foreground);
+            border-radius: var(--radius);
+        }
+
+        .icon-quiz {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-6 lg:p-8">
+<!-- Header Section -->
+<div class="max-w-7xl mx-auto">
+    <div class="hero-section p-6 md:p-8 mb-8">
+        <div class="flex items-center justify-between flex-wrap gap-4">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-2">Welcome Back, Student! 🎓</h1>
+                <p class="text-lg opacity-90">Ready to challenge yourself with some quizzes?</p>
+            </div>
+            <div class="stats-card p-4 text-center min-w-[120px]">
+                <div class="text-2xl font-bold text-gray-800" id="quizCount">-</div>
+                <div class="text-sm text-gray-600">Available Quizzes</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search and Filter Section -->
+    <div class="mb-8">
+        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+            <div class="flex flex-col md:flex-row gap-4 items-center">
+                <div class="flex-1">
+                    <div class="relative">
+                        <input
+                                type="text"
+                                placeholder="Search quizzes..."
+                                class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                id="searchInput"
+                        >
+                        <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+                            🔍
+                        </div>
+                    </div>
+                </div>
+                <button class="attempt-btn px-6 py-3 font-medium">
+                    Filter Quizzes
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loadingState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div class="quiz-card p-6">
+            <div class="loading-skeleton h-6 w-3/4 mb-4 rounded"></div>
+            <div class="loading-skeleton h-4 w-full mb-2 rounded"></div>
+            <div class="loading-skeleton h-4 w-2/3 mb-4 rounded"></div>
+            <div class="loading-skeleton h-10 w-32 rounded"></div>
+        </div>
+        <div class="quiz-card p-6">
+            <div class="loading-skeleton h-6 w-3/4 mb-4 rounded"></div>
+            <div class="loading-skeleton h-4 w-full mb-2 rounded"></div>
+            <div class="loading-skeleton h-4 w-2/3 mb-4 rounded"></div>
+            <div class="loading-skeleton h-10 w-32 rounded"></div>
+        </div>
+        <div class="quiz-card p-6">
+            <div class="loading-skeleton h-6 w-3/4 mb-4 rounded"></div>
+            <div class="loading-skeleton h-4 w-full mb-2 rounded"></div>
+            <div class="loading-skeleton h-4 w-2/3 mb-4 rounded"></div>
+            <div class="loading-skeleton h-10 w-32 rounded"></div>
+        </div>
+    </div>
+
+    <!-- Quiz Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="quizList" style="display: none;"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="text-center py-16" style="display: none;">
+        <div class="icon-quiz mx-auto mb-4">📚</div>
+        <h3 class="text-xl font-semibold text-gray-800 mb-2">No Quizzes Available</h3>
+        <p class="text-gray-600">Check back later for new quizzes to challenge yourself!</p>
+    </div>
+</div>
+
+<script>
+    async function loadQuizzes() {
+        try {
+            // Show loading state
+            document.getElementById('loadingState').style.display = 'grid';
+            document.getElementById('quizList').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'none';
+
+            const quizzes = await apiRequest("http://localhost:8086/quiz/all");
+            const quizList = document.getElementById("quizList");
+            const quizCount = document.getElementById("quizCount");
+
+            // Hide loading state
+            document.getElementById('loadingState').style.display = 'none';
+
+            if (quizzes && quizzes.length > 0) {
+                // Update quiz count
+                quizCount.textContent = quizzes.length;
+
+                // Generate quiz cards with enhanced design
+                quizList.innerHTML = quizzes.map((q, index) => {
+                    const colors = ['🎯', '📊', '🧠', '⚡', '🎨', '🔬', '📝', '🎪'];
+                    const icon = colors[index % colors.length];
+
+                    return `
+                        <div class="quiz-card p-6 group">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="icon-quiz">
+                                    ${icon}
+                                </div>
+                                <div class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full">
+                                    Quiz #${q.id}
+                                </div>
+                            </div>
+
+                            <h2 class="text-xl font-semibold mb-3 text-gray-800 group-hover:text-blue-600 transition-colors">
+                                ${q.title}
+                            </h2>
+
+                            <p class="text-gray-600 mb-4 text-sm leading-relaxed">
+                                Test your knowledge and challenge yourself with this engaging quiz.
+                            </p>
+
+                            <div class="flex items-center justify-between">
+                                <button
+                                    onclick="attemptQuiz(${q.id})"
+                                    class="attempt-btn px-6 py-3 font-medium text-sm flex items-center gap-2"
+                                >
+                                    <span>Start Quiz</span>
+                                    <span class="group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
+
+                                <div class="flex items-center gap-2 text-xs text-gray-500">
+                                    <span>⏱️</span>
+                                    <span>~15 min</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                document.getElementById('quizList').style.display = 'grid';
+            } else {
+                // Show empty state
+                quizCount.textContent = '0';
+                document.getElementById('emptyState').style.display = 'block';
+            }
+        } catch (error) {
+            console.error('Error loading quizzes:', error);
+            document.getElementById('loadingState').style.display = 'none';
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('quizCount').textContent = '0';
+        }
+    }
+
+    function attemptQuiz(id) {
+        // Add a subtle loading effect to the clicked button
+        event.target.innerHTML = '<span>Loading...</span>';
+        event.target.style.opacity = '0.7';
+
+        // Navigate to quiz (same functionality as original)
+        window.location.href = "/quiz?id=" + id;
+    }
+
+    // Search functionality (enhanced UX)
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                const quizCards = document.querySelectorAll('#quizList .quiz-card');
+
+                quizCards.forEach(card => {
+                    const title = card.querySelector('h2').textContent.toLowerCase();
+                    if (title.includes(searchTerm)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+
+    // Initialize the dashboard
+    loadQuizzes();
+</script>
+</body>
+</html>

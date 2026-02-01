@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduPortal - Register</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px;
+        }
+
+        .register-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            border: 1px solid #e1e8ed;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .header h1 {
+            color: #1a1a1a;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #64748b;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #1f2937;
+            background: white;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-control:hover {
+            border-color: #d1d5db;
+        }
+
+        .select-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #1f2937;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 12px center;
+            background-repeat: no-repeat;
+            background-size: 16px;
+        }
+
+        .select-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .auth-link p {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .auth-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s ease;
+        }
+
+        .auth-link a:hover {
+            background-color: rgba(102, 126, 234, 0.1);
+        }
+
+        .alert {
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .alert-success {
+            background-color: #d1fae5;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background-color: #fee2e2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .btn-primary.loading {
+            pointer-events: none;
+        }
+
+        .password-strength {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .strength-weak {
+            color: #dc2626;
+        }
+
+        .strength-medium {
+            color: #d97706;
+        }
+
+        .strength-strong {
+            color: #059669;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px;
+            }
+
+            .register-card {
+                padding: 32px 24px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="register-card">
+        <div class="header">
+            <div class="logo">EP</div>
+            <h1>Create Account</h1>
+            <p>Join EduPortal and start your learning journey</p>
+        </div>
+
+        <div id="message-container"></div>
+
+        <form id="register-form" action="http://localhost:8081/auth/register" method="post">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        class="form-control"
+                        placeholder="Choose a username"
+                        required
+                        autocomplete="username"
+                        minlength="3"
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        class="form-control"
+                        placeholder="Create a secure password"
+                        required
+                        autocomplete="new-password"
+                        minlength="6"
+                />
+                <div id="password-strength" class="password-strength"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" name="role" class="select-control" required>
+                    <option value="STUDENT">Student</option>
+                    <option value="TEACHER">Teacher</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-primary" id="register-btn">
+                Create Account
+            </button>
+        </form>
+
+        <div class="auth-link">
+            <p>Already have an account?</p>
+            <a href="/login">Sign In</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const registerForm = document.getElementById('register-form');
+    const registerBtn = document.getElementById('register-btn');
+    const messageContainer = document.getElementById('message-container');
+    const passwordInput = document.getElementById('password');
+    const passwordStrengthDiv = document.getElementById('password-strength');
+
+    function showMessage(message, type) {
+        messageContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+    }
+
+    function clearMessage() {
+        messageContainer.innerHTML = '';
+    }
+
+    function setLoading(loading) {
+        if (loading) {
+            registerBtn.innerHTML = '<span class="loading-spinner"></span>Creating Account...';
+            registerBtn.classList.add('loading');
+            registerBtn.disabled = true;
+        } else {
+            registerBtn.innerHTML = 'Create Account';
+            registerBtn.classList.remove('loading');
+            registerBtn.disabled = false;
+        }
+    }
+
+    function checkPasswordStrength(password) {
+        if (password.length === 0) {
+            passwordStrengthDiv.innerHTML = '';
+            return;
+        }
+
+        let strength = 0;
+        let feedback = [];
+
+        // Length check
+        if (password.length >= 8) strength += 1;
+        else feedback.push('at least 8 characters');
+
+        // Contains numbers
+        if (/\d/.test(password)) strength += 1;
+        else feedback.push('numbers');
+
+        // Contains lowercase
+        if (/[a-z]/.test(password)) strength += 1;
+        else feedback.push('lowercase letters');
+
+        // Contains uppercase
+        if (/[A-Z]/.test(password)) strength += 1;
+        else feedback.push('uppercase letters');
+
+        let strengthText = '';
+        let strengthClass = '';
+
+        if (strength <= 1) {
+            strengthText = 'Weak password';
+            strengthClass = 'strength-weak';
+        } else if (strength <= 2) {
+            strengthText = 'Medium password';
+            strengthClass = 'strength-medium';
+        } else {
+            strengthText = 'Strong password';
+            strengthClass = 'strength-strong';
+        }
+
+        if (feedback.length > 0 && strength < 3) {
+            strengthText += ` - Add: ${feedback.join(', ')}`;
+        }
+
+        passwordStrengthDiv.innerHTML = `<span class="${strengthClass}">${strengthText}</span>`;
+    }
+
+    passwordInput.addEventListener('input', (e) => {
+        checkPasswordStrength(e.target.value);
+    });
+
+    function validateForm(formData) {
+        const username = formData.get('username').trim();
+        const password = formData.get('password');
+
+        if (username.length < 3) {
+            return { valid: false, message: 'Username must be at least 3 characters long.' };
+        }
+
+        if (password.length < 6) {
+            return { valid: false, message: 'Password must be at least 6 characters long.' };
+        }
+
+        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+            return { valid: false, message: 'Username can only contain letters, numbers, and underscores.' };
+        }
+
+        return { valid: true };
+    }
+
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        setLoading(true);
+        clearMessage();
+
+        const formData = new FormData(registerForm);
+        const validation = validateForm(formData);
+
+        if (!validation.valid) {
+            showMessage(validation.message, 'error');
+            setLoading(false);
+            return;
+        }
+
+        const username = formData.get('username').trim();
+        const password = formData.get('password');
+        const role = formData.get('role');
+
+        const registerUrl = 'http://localhost:8081/auth/register';
+
+        try {
+            const response = await fetch(registerUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role })
+            });
+
+            if (response.ok) {
+                showMessage('Account created successfully! Redirecting to login...', 'success');
+
+                // Clear form
+                registerForm.reset();
+                passwordStrengthDiv.innerHTML = '';
+
+                // Redirect to login page after 2 seconds
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 2000);
+            } else {
+                const errorData = await response.json().catch(() => ({}));
+                const errorMessage = errorData.message || 'Registration failed. Username may already exist.';
+                showMessage(errorMessage, 'error');
+            }
+        } catch (error) {
+            showMessage('Connection error. Please try again.', 'error');
+        } finally {
+            setLoading(false);
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Results</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/js/app.js"></script>
+</head>
+<body class="bg-gray-100 min-h-screen p-6">
+<h1 class="text-3xl font-bold mb-6">Quiz Results 📊</h1>
+
+<!-- Quiz Info -->
+<div id="quizInfo" class="mb-6 text-lg font-semibold"></div>
+
+<!-- Results Table -->
+<table class="w-full bg-white rounded shadow">
+  <thead class="bg-indigo-600 text-white">
+  <tr>
+    <th class="p-2">Student</th>
+    <th class="p-2">Score</th>
+    <th class="p-2">Teacher</th>
+  </tr>
+  </thead>
+  <tbody id="resultTable"></tbody>
+</table>
+
+<script>
+  async function loadResults() {
+    // Get quiz ID from URL query parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const quizId = urlParams.get('quizId'); // e.g., ?quizId=1
+
+    if (!quizId) return; // No quiz ID passed
+
+    try {
+      // Fetch results for that quiz from backend
+      const results = await apiRequest(`http://localhost:8084/result/quiz/${quizId}`);
+      const table = document.getElementById("resultTable");
+      const quizInfo = document.getElementById("quizInfo");
+
+      if (!results || results.length === 0) {
+        table.innerHTML = `<tr><td colspan="3" class="p-2 text-center">No results yet</td></tr>`;
+        return;
+      }
+
+      // Show quiz title and teacher (from first record)
+      quizInfo.innerText = `Quiz: ${results[0].quizTitle} | Teacher: ${results[0].teacherUsername}`;
+
+      // Fill the results table
+      table.innerHTML = results.map(r => `
+        <tr class="border-b">
+          <td class="p-2">${r.studentUsername}</td>
+          <td class="p-2">${r.score}</td>
+          <td class="p-2">${r.teacherUsername}</td>
+        </tr>
+      `).join("");
+    } catch (error) {
+      console.error("Failed to load results:", error);
+      alert("Error loading results.");
+    }
+  }
+
+  loadResults();
+</script>
+</body>
+</html>
